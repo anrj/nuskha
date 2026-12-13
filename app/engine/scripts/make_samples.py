@@ -95,7 +95,10 @@ def write_pdf(path: Path, pages: list[str]) -> None:
         page = doc.new_page()
         page.insert_font(fontname="geo", fontfile=font)
         page.insert_textbox(pymupdf.Rect(50, 50, 545, 800), text, fontname="geo", fontsize=11)
-    doc.save(path)
+    # Embed only the glyphs used: the full font (e.g. Arial Unicode, ~22 MB) made each PDF bigger than
+    # the 15 MB upload limit, so contract.pdf and invoice.pdf never indexed (eval run 1).
+    doc.subset_fonts()
+    doc.save(path, garbage=3, deflate=True)
 
 
 def to_acadnusx(text: str) -> str:

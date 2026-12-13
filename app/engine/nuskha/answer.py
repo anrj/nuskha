@@ -83,7 +83,7 @@ def _ask_llm(prompt: str) -> str:
     for model in [settings.llm_model, *settings.llm_fallback_models]:
         try:
             body = post_json(f"Answer ({model})", f"{settings.llm_base_url}/chat/completions", settings.llm_api_key, {
-                "model": model, "max_tokens": 800, "temperature": 0.2,
+                "model": model, "max_tokens": 2048, "temperature": 0.2,  # Georgian needs more tokens per word: 800 cut answers mid-word (eval run 1, cases 05 and 19)
                 "messages": [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": prompt}],
             }, retries=1)  # one quick retry per model; the fallback models are the real safety net
             return (body["choices"][0]["message"]["content"] or "").strip()
