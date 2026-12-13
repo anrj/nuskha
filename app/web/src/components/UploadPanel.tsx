@@ -60,6 +60,11 @@ export function UploadPanel(props: { onUploaded: () => void }) {
           }}
         />
       </label>
+      {/* Consent line: must match 07-legal/privacy-notice.md in the team repo, word for word. */}
+      <p class="mt-3 text-xs text-stone-500">
+        ატვირთული დოკუმენტების ტექსტი და შენი კითხვები პასუხის მოსამზადებლად Google Gemini-ს ეგზავნება. ნუ ატვირთავ
+        დოკუმენტებს, რომელთა გაზიარების უფლებაც არ გაქვს.
+      </p>
       <For each={busy()}>
         {(name) => (
           <p class="mt-3 flex items-center gap-2 text-sm text-stone-600">
